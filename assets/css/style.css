@@ -3,7 +3,7 @@
 
 @import "./animations.css";
 @import "./scrollbar.css";
-@import "./skill.css";
+/* @import "./skill.css"; */
 
 * {
   box-sizing: border-box;
@@ -136,7 +136,7 @@ footer {
   text-wrap: nowrap;
   padding: 0.25rem;
   margin-left: 0.3rem;
-  transition: transform 0.2s;
+  transition: transform 200ms;
   transform-origin: center left;
   transform: translateY(-50%) scaleX(0);
 }
@@ -152,6 +152,13 @@ footer {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
+}
+
+[class^="skill_"] {
+  transform: translateX(-150%);
+  opacity: 0;
+  animation: moveSkill 1s forwards;
+  animation-delay: calc(1s + sibling-index() * 200ms);
 }
 
 @media screen and (max-width: 426px) {
