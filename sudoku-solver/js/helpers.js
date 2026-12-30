@@ -31,25 +31,6 @@ export const purge = (input) =>
     row.map(({ value }) => (typeof value === "number" ? value : null))
   );
 
-// could be improved?
-export const displayInTerminal = (input) => {
-  input.forEach((row, index) => {
-    const rowMixedArray = row.map((value) => (value ? value : "·"));
-
-    if (index % 3 === 0 && index !== 0) {
-      console.log("─────┼─────┼─────");
-    }
-
-    const rowString = rowMixedArray.join(" ");
-    const finalRow = `${rowString.slice(0, 5)}│${rowString.slice(
-      6,
-      11
-    )}│${rowString.slice(12)}`;
-
-    console.log(finalRow);
-  });
-};
-
 const getElementsNotIncludedIn = (array, elements) =>
   elements.filter((element) => !array.includes(element));
 

@@ -3,7 +3,7 @@ import { solve } from "./js/solve.js";
 import { extreme } from "./js/example-boards.js";
 
 // reusable 2D board-creator fn
-const createBoard = () => {
+const createBoardTemplate = () => {
   const rows = 9;
   const cols = 9;
   const board = document.querySelector("#board");
@@ -56,20 +56,20 @@ const startSolve = (cells) => {
 
 // START
 (() => {
-  createBoard();
+  createBoardTemplate();
 
   let selectedCell = null;
 
   const cells = document.querySelectorAll(".cell");
 
-  // fills the board for testing puprose only
+  // fills the board for testing puprose only ----------------------------------
   extreme.flat().forEach((cell, index) => {
     if (cell) {
       cells[index].textContent = cell;
       cells[index].classList.add("input");
     }
   });
-  // -----------------------------------------
+  // ---------------------------------------------------------------------------
 
   cells.forEach((cell) => {
     cell.addEventListener("click", (event) => {
